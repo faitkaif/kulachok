@@ -1,5 +1,5 @@
 pkgname=kulachok
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc='Offline Russian fist bump for Hyprland'
 arch=(x86_64)
