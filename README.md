@@ -8,6 +8,8 @@
 
 Для x86_64 Omarchy или Arch с Hyprland, пользовательским systemd (`graphical-session.target`) и работающим PulseAudio / PipeWire-Pulse. `bin/build` собирает пакет Arch и автономный установщик в `build/`. Для сборки нужны `base-devel` и указанные в PKGBUILD зависимости. При первой сборке скачиваются движок Vosk и русская модель; на целевом компьютере они уже внутри установщика.
 
+**Без сборки:** [скачай установщик последней версии](https://github.com/faitkaif/kulachok/releases/latest/download/kulachok-install.run). Из папки со скачанным файлом запусти `bash kulachok-install.run` без `sudo`. Установщик включает фоновое прослушивание микрофона для твоего пользователя; звук обрабатывается на компьютере.
+
 - На текущем компьютере: `bash build/kulachok-install.run` (без sudo).
 - С текущего компьютера на другой: `./bin/send kostya@HOST`. Подставь настоящий SSH-адрес. Команда передаёт установщик и включает сервис **для этого пользователя**. Нужны SSH и его согласие на прослушивание микрофона.
 - Без SSH: передай `build/kulachok-install.run` как файл. Получатель запускает `bash kulachok-install.run`.
