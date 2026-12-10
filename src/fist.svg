@@ -1,13 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 204">
   <defs>
-    <linearGradient id="skin" x2="0.27" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffdc99"/><stop offset=".62" stop-color="#ffb659"/><stop offset="1" stop-color="#db7638"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffe4ab"/><stop offset=".35" stop-color="#ffc16e"/>
+      <stop offset=".74" stop-color="#f8a24d"/><stop offset="1" stop-color="#dd783d"/>
+    </linearGradient>
+    <linearGradient id="underside" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#9c5235"/><stop offset="1" stop-color="#e59951"/>
+    </linearGradient>
   </defs>
   <g stroke="#532e29" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-    <path fill="url(#skin)" d="M52 87 Q59 57 93 55 L156 64 Q184 75 182 103 L178 148 Q173 162 152 165 L141 187 Q108 204 75 184 L65 164 Q35 155 32 126 Q30 104 52 87Z"/>
-    <path fill="url(#skin)" d="M26 79 Q19 57 34 48 Q46 39 61 47 Q60 26 80 23 Q99 19 108 35 Q116 14 137 22 Q151 26 154 42 Q168 31 182 42 Q195 50 193 68 L188 97 Q185 110 171 108 Q160 109 155 98 Q150 116 133 114 Q119 114 114 101 Q107 121 89 117 Q74 115 69 102 Q63 116 48 110 Q31 105 26 79Z"/>
-    <path fill="none" d="M61 48 Q60 73 69 102 M108 36 Q105 69 114 101 M154 44 Q152 69 155 97"/>
-    <path fill="url(#skin)" d="M40 104 Q52 88 71 91 L109 98 Q125 101 122 115 Q118 130 99 128 L77 125 Q67 146 48 139 Q31 130 40 104Z"/>
-    <path fill="none" stroke="#b36840" stroke-width="4" d="M95 156 Q121 165 147 151 M86 106 L108 110"/>
-    <path fill="none" stroke="#ffe7b5" stroke-width="5" d="M36 62 Q38 54 48 54 M73 39 Q79 32 88 34 M119 36 Q127 29 136 33 M166 51 Q173 45 181 52"/>
+    <!-- A foreshortened wrist and tucked thumb sit behind the striking plane. -->
+    <path fill="url(#underside)" d="M56 116 Q110 98 164 117 L151 156 Q147 174 133 176 Q110 181 84 176 Q71 174 67 161Z"/>
+    <path fill="url(#skin)" d="M28 105 Q20 121 32 139 Q42 155 63 158 L101 159 Q114 158 115 147 Q116 138 104 134 L77 125 Q65 101 48 98 Q36 96 28 105Z"/>
+    <!-- The four knuckles fill the silhouette; the fingertips curl away underneath. -->
+    <path fill="url(#skin)" d="M12 86 Q10 54 27 46 Q40 39 53 47 Q62 27 81 27 Q98 26 106 39 Q115 23 132 25 Q151 26 158 44 Q173 33 188 42 Q206 50 207 75 L207 99 Q206 116 192 123 Q175 131 160 118 Q150 136 132 135 Q116 135 106 123 Q95 140 77 138 Q59 137 51 123 Q38 132 24 122 Q12 113 12 86Z"/>
+    <path fill="none" stroke="#925033" stroke-width="4" d="M53 48 Q47 62 50 78 M106 40 Q102 54 105 68 M158 45 Q155 55 158 71 M51 123 Q46 113 48 101 M106 123 Q102 113 104 95 M160 118 Q155 108 157 93"/>
+    <path fill="none" stroke="#ffedc5" stroke-width="5" d="M23 66 Q29 52 41 54 M65 48 Q75 37 88 41 M116 46 Q128 34 140 42 M169 54 Q179 47 188 56"/>
+    <path fill="none" stroke="#b2693d" stroke-width="3" d="M45 142 Q56 149 68 148 M80 148 L101 150"/>
   </g>
 </svg>

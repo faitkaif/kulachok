@@ -28,9 +28,6 @@ Item {
         source: "qrc:/fist.svg"
         sourceSize: Qt.size(width * 2, height * 2)
         scale: 0.18 + scene.approach * 0.82
-        rotation: (1 - scene.approach) * -16
-        y: 0
-        anchors.verticalCenterOffset: (1 - scene.approach) * parent.height * 0.18
     }
     SequentialAnimation {
         running: true
