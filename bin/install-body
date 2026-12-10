@@ -1,0 +1,31 @@
+set -euo pipefail
+[[ $(uname -m) == x86_64 ]] || { echo 'Requires x86_64 Omarchy / Arch with Hyprland' >&2; exit 1; }
+command -v pacman >/dev/null || { echo 'Requires Arch Linux' >&2; exit 1; }
+missing=$(pacman -T qt6-declarative qt6-wayland qt6-svg layer-shell-qt libpulse hyprland) || { printf 'Missing Arch packages:\n%s\n' "$missing" >&2; exit 1; }
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+line=$(LC_ALL=C awk '$0=="__KULACHOK_PACKAGE__" {print NR+1; exit}' "$0")
+tail -n +"$line" "$0" > "$tmp/pkg"
+printf '%s  %s\n' "$digest" "$tmp/pkg" | sha256sum --check --status || { echo 'Damaged Kulachok package' >&2; exit 1; }
+bsdtar -xf "$tmp/pkg" -C "$tmp" usr
+p="$HOME/.local"
+from="$tmp/usr"
+install -d "$p/lib" "$p/bin"
+libraries=$(ldd "$from/lib/kulachok/kulachok")
+if grep -q 'not found' <<< "$libraries"; then printf '%s\n' "$libraries" >&2; exit 1; fi
+cp -r --remove-destination "$from/lib/kulachok" "$p/lib/"
+ln -sfn ../lib/kulachok/kulachok "$p/bin/kulachok"
+install -Dm644 "$from/share/licenses/kulachok/LICENSE" "$p/share/licenses/kulachok/LICENSE"
+install -Dm644 "$from/share/icons/hicolor/scalable/apps/kulachok.svg" "$p/share/icons/hicolor/scalable/apps/kulachok.svg"
+install -Dm644 "$from/share/applications/kulachok.desktop" "$p/share/applications/kulachok.desktop"
+unit="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/kulachok.service"
+mkdir -p "$(dirname "$unit")"
+sed 's@^ExecStart=.*@ExecStart="%h/.local/lib/kulachok/kulachok"@' "$from/lib/systemd/user/kulachok.service" > "$unit"
+systemctl --user daemon-reload
+systemctl --user enable kulachok.service
+if systemctl --user is-active --quiet graphical-session.target; then
+    systemctl --user restart kulachok.service
+else
+    echo 'Installed; listener starts with the next graphical session.'
+fi
+exit 0

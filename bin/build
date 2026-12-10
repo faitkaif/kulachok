@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root"
+mkdir -p build/downloads build/package
+bsdtar -cf build/downloads/kulachok-src.tar kulachok.pro src pkgbuild/kulachok.{service,desktop} LICENSE
+cp pkgbuild/PKGBUILD build/package/
+cd build/package
+SRCDEST="$root/build/downloads" PKGDEST="$root/build" makepkg -f --noconfirm
+pkg=$(PKGDEST="$root/build" makepkg --packagelist)
+out="$root/build/kulachok-install.run"
+tmp=$(mktemp "$out.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
+{ printf '#!/usr/bin/env bash\n'; printf 'digest=%s\n' "$(sha256sum "$pkg" | cut -d' ' -f1)"; cat "$root/bin/install-body"; printf '__KULACHOK_PACKAGE__\n'; cat "$pkg"; } > "$tmp"
+chmod 755 "$tmp"
+mv "$tmp" "$out"
+printf '%s\n' "$out"

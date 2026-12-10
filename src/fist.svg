@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 204">
+  <defs>
+    <linearGradient id="skin" x2="0.27" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffdc99"/><stop offset=".62" stop-color="#ffb659"/><stop offset="1" stop-color="#db7638"/></linearGradient>
+  </defs>
+  <g stroke="#532e29" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#skin)" d="M52 87 Q59 57 93 55 L156 64 Q184 75 182 103 L178 148 Q173 162 152 165 L141 187 Q108 204 75 184 L65 164 Q35 155 32 126 Q30 104 52 87Z"/>
+    <path fill="url(#skin)" d="M26 79 Q19 57 34 48 Q46 39 61 47 Q60 26 80 23 Q99 19 108 35 Q116 14 137 22 Q151 26 154 42 Q168 31 182 42 Q195 50 193 68 L188 97 Q185 110 171 108 Q160 109 155 98 Q150 116 133 114 Q119 114 114 101 Q107 121 89 117 Q74 115 69 102 Q63 116 48 110 Q31 105 26 79Z"/>
+    <path fill="none" d="M61 48 Q60 73 69 102 M108 36 Q105 69 114 101 M154 44 Q152 69 155 97"/>
+    <path fill="url(#skin)" d="M40 104 Q52 88 71 91 L109 98 Q125 101 122 115 Q118 130 99 128 L77 125 Q67 146 48 139 Q31 130 40 104Z"/>
+    <path fill="none" stroke="#b36840" stroke-width="4" d="M95 156 Q121 165 147 151 M86 106 L108 110"/>
+    <path fill="none" stroke="#ffe7b5" stroke-width="5" d="M36 62 Q38 54 48 54 M73 39 Q79 32 88 34 M119 36 Q127 29 136 33 M166 51 Q173 45 181 52"/>
+  </g>
+</svg>

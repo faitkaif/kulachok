@@ -1,0 +1,37 @@
+pkgname=kulachok
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Offline Russian fist bump for Hyprland'
+arch=(x86_64)
+license=(Apache-2.0)
+depends=(qt6-declarative qt6-wayland layer-shell-qt qt6-svg libpulse hyprland)
+options=(!debug !strip)
+source=(kulachok-src.tar
+        'model.zip::https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip'
+        'vosk.whl::https://files.pythonhosted.org/packages/fc/ca/83398cfcd557360a3d7b2d732aee1c5f6999f68618d1645f38d53e14c9ff/vosk-0.3.45-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl'
+        'vosk_api.h::https://raw.githubusercontent.com/alphacep/vosk-api/v0.3.45/src/vosk_api.h')
+sha256sums=(SKIP 961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4
+            25e025093c4399d7278f543568ed8cc5460ac3a4bf48c23673ace1e25d26619f
+            4c96a346cb233c0dd2f9e84aa0d1e54bad05d738e14545f0f0227a1ee94f4261)
+noextract=(vosk.whl)
+
+build() {
+    bsdtar -xf vosk.whl vosk/libvosk.so
+    mkdir -p obj
+    cd obj
+    qmake6 ../kulachok.pro "VOSK_DIR=$srcdir/vosk" "INCLUDEPATH+=$srcdir"
+    make
+}
+
+package() {
+    local app="$pkgdir/usr/lib/kulachok"
+    install -Dm755 obj/kulachok "$app/kulachok"
+    install -m755 vosk/libvosk.so "$app/libvosk.so"
+    cp -r vosk-model-small-ru-0.22 "$app/model"
+    install -d "$pkgdir/usr/bin"
+    ln -s ../lib/kulachok/kulachok "$pkgdir/usr/bin/kulachok"
+    install -Dm644 pkgbuild/kulachok.service "$pkgdir/usr/lib/systemd/user/kulachok.service"
+    install -Dm644 pkgbuild/kulachok.desktop "$pkgdir/usr/share/applications/kulachok.desktop"
+    install -Dm644 src/fist.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/kulachok.svg"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/kulachok/LICENSE"
+}

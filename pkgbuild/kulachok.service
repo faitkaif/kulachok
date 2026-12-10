@@ -1,0 +1,17 @@
+[Unit]
+Description=Local Russian fist bump listener
+PartOf=graphical-session.target
+After=pipewire-pulse.service
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/kulachok
+Environment=QT_QPA_PLATFORM=wayland
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target

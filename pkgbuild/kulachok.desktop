@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kulachok
+Name[ru]=Дай кулачок
+Comment=Preview a fist bump on the focused monitor
+Comment[ru]=Показать ответный кулак на активном мониторе
+Exec=kulachok --demo
+Icon=kulachok
+Terminal=false
+Categories=Amusement;

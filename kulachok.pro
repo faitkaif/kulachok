@@ -1,0 +1,9 @@
+QT += quick
+CONFIG += c++17 release
+TARGET = kulachok
+SOURCES += src/main.cpp src/overlay.cpp src/speech.cpp
+HEADERS += src/overlay.h src/speech.h
+RESOURCES += src/resources.qrc
+INCLUDEPATH += $$VOSK_DIR
+LIBS += -L$$VOSK_DIR -lvosk -lLayerShellQtInterface
+QMAKE_RPATHDIR += .

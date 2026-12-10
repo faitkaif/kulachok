@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ $# == 1 && -n $1 && $1 != -* ]] || { echo 'Usage: send user@host' >&2; exit 2; }
+root=$(cd "$(dirname "$0")/.." && pwd)
+installer="$root/build/kulachok-install.run"
+[[ -f $installer ]] || "$root/bin/build"
+exec ssh -T -- "$1" 'set -eu; file=$(mktemp); trap '\''rm -f "$file"'\'' EXIT; cat > "$file"; bash "$file"' < "$installer"
